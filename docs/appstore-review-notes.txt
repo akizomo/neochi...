@@ -1,0 +1,29 @@
+PURPOSE AND AUDIENCE
+NeochiPickzz helps people who like to fall asleep to a podcast choose one that is easy to fall asleep to. It is hard to know in advance which shows are calm enough (steady pace, even volume, no sudden sounds). The app analyzes episodes with AI and gives each show and episode a score (an estimate of how few sleep-disrupting elements it has), a three-level rank (Z / ZZ / ZZZ) and the reasons behind the score. If the user allows it, the app also records how many minutes it took to fall asleep after playback started (from Apple Health sleep data, read-only), so users can see what works for them.
+Target audience: Japanese-speaking adults who listen to podcasts at bedtime (not intended for children under 13). The score is an estimate only. The app is not a medical device and does not diagnose, treat, or promise sleep.
+
+HOW TO USE THE APP
+No login, no account, no in-app purchases, no sample files needed. The app works anonymously from first launch. Version 1.0 has no account creation, so there is no account deletion flow. There is no user-generated content visible to other users (a morning memo is visible only to its author). An internet connection is required.
+1. Launch and tap "次へ" (Next) through onboarding: intro > how scoring works > genre preferences > favorite shows > Health explanation. Tapping Next on the Health screen shows the system Health permission (optional; the app works without it).
+2. Tab "見つける" (Discover): ranked shows. Tap a show to see its episodes and the score breakdown ("観点ごとの根拠"), then tap "いま聴く" (Listen now). The night player shows artwork, time, 15-second skip buttons and a sleep timer.
+3. Tab "今夜" (Tonight): tonight's suggested pick. Tab "記録" (History): the log of nights. It is empty on first use and fills in after the morning review that appears the morning after a night of listening (after 4 a.m.), so it stays empty when the app is tried during the day. Tab "設定" (Settings): Health permission entry and "記録をすべて削除" (delete all my records, on the device and on the server).
+HealthKit: read-only sleep analysis, used only to compute minutes from playback start to falling asleep. Not used for ads or shared with third parties.
+
+EXTERNAL SERVICES
+- Podcast publishers' public RSS feeds and servers: show names, descriptions, artwork and audio (audio is streamed directly from the publisher, never copied or stored by us).
+- Supabase (hosted database, anonymous sign-in): show and episode data, scores, and the user's anonymous records.
+- Apple HealthKit: sleep data, read-only, optional.
+- Anthropic Claude (AI): used offline on our server to score episode transcripts. The app itself does not call any AI service.
+- faster-whisper (open-source speech recognition) on our server: transcribes the start of episodes; audio is processed temporarily and deleted.
+- Nuke (open-source Swift image-loading library): loads artwork; collects no data.
+- Vercel: hosts our website and privacy policy (https://neochipickzz.vercel.app/).
+No ads, no analytics SDK, no payment processor, no third-party login.
+
+REGIONAL DIFFERENCES
+Distributed in Japan only. The app is Japanese-only, and its features and content are the same everywhere it is available.
+
+THIRD-PARTY MATERIAL
+This is not a regulated service. Show names, descriptions and artwork come from publicly provided RSS feeds, are shown with the show's name and a link to the publisher's page, and audio plays from the publisher's servers. We do not redistribute audio. We remove any show immediately on request: contact@akizony.com. We can provide further documentation if needed.
+
+SCREEN RECORDING (physical iPhone, latest iOS, from app launch through the flow above including Health permission, playback, and "記録をすべて削除"):
+https://drive.google.com/file/d/1Ki3Rg2KOyXgqsX_fr97ftDadelyQ21Oe/view?usp=sharing

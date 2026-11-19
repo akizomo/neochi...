@@ -1,6 +1,6 @@
 # App Store 提出パック(バージョン 1.0.0)
 
-App Store Connect に貼る文面と、答えの一覧。2026-11-16 時点の 1.0(ログインなし・無料)。`[あなた]` の付いた項目だけが、あなたの情報や判断。
+App Store Connect に貼る文面と、答えの一覧。2026-11-17 に現状へ合わせて更新した 1.0(ログインなし・無料)。`[あなた]` の付いた項目だけが、あなたの情報や判断。
 
 ## 1. ビルド
 
@@ -21,6 +21,7 @@ App Store Connect に貼る文面と、答えの一覧。2026-11-16 時点の 1.
 - **著作権表示:** 2026 akihiro uezono
 - **サポート URL:** https://neochipickzz.vercel.app/
 - **プライバシーポリシー URL:** https://neochipickzz.vercel.app/privacy.html(サイトを公開し直したあとに有効。`neochi/site_assets/privacy.html`)
+- **お問い合わせ先:** contact@akizony.com(プライバシーポリシーにも記載)
 - **マーケティング URL:** 空欄でよい
 
 ## 3. 文面
@@ -83,7 +84,7 @@ NeochiPickzz は、ポッドキャストの番組と話を解析して、寝落�
 1. 起動後のオンボーディング(アプリの紹介 → 評点のしくみ → 好みのジャンル → 気になる番組 → ヘルスケアの説明)を「次へ」で進めてください。ヘルスケアの説明の「次へ」で、システムの許可画面が出ます(許可しなくても使えます)。
    続けて「どんな番組が好きですか」と聞かれたら、好きなものを選んで「決める」か、「あとで」を押してください(最初に出す番組の選び方に使います)。
 2. 「見つける」で番組を選び、「いま聴く」で再生できます。夜の再生画面に、番組の画像・時間・15秒の戻しと送り・スリープタイマーがあります。
-3. 「記録」タブで、記録の一覧が見られます。「設定」タブに、「記録をすべて削除」(アプリ内のデータ削除)があります。
+3. 「記録」タブで、記録の一覧が見られます。「設定」タブに、ヘルスケアの許可を変える入口と、「記録をすべて削除」(アプリ内のデータ削除)があります。
 
 ヘルスケア(HealthKit)について:
 ・睡眠データの読み取りだけを要求します(書き込みはしません)。
@@ -96,21 +97,72 @@ NeochiPickzz は、ポッドキャストの番組と話を解析して、寝落�
 評点は、眠りを妨げる要素が少ないかの推定で、医療や健康の判定ではありません(画面にも、その旨を書いています)。
 ```
 
-- **連絡先(審査用の氏名・電話・メール):** `[あなた]`(審査チームが連絡するための欄。公開されない)
+- **連絡先(審査用の氏名・電話・メール):** メールは contact@akizony.com。氏名と電話は `[あなた]`(審査チームが連絡するための欄。公開されない)
 - **サインインが必要か:** いいえ
+
+## 5b. 審査からの追加情報の依頼(Guideline 2.1)への回答
+
+2026-11-18 に、審査チームから「Information Needed」が来た。求められたのは、App Review Information の **Notes 欄**に次の6点を入れて、再提出すること。下の英文(3,577字。Notes 欄は 4,000字まで)を、そのまま貼る。5章の日本語の審査メモは、これで置き換える。
+
+| 求められたこと | 答え |
+|---|---|
+| 1. 実機の画面収録 | `[あなた]` 実機(最新の iOS)で、アプリの起動から録る。流れは下。録画の公開リンクを、英文の末尾に貼る |
+| 2. 目的と対象 | 下の英文の「PURPOSE AND AUDIENCE」 |
+| 3. 使い方 | 「HOW TO USE THE APP」。ログイン・サンプルファイルは要らない |
+| 4. 外部サービス | 「EXTERNAL SERVICES」。アプリが実行時に呼ぶ AI はない(Claude は、サーバー側の解析だけ) |
+| 5. 地域差 | 「REGIONAL DIFFERENCES」。日本のみ、日本語のみ |
+| 6. 規制・第三者の素材 | 「THIRD-PARTY MATERIAL」。規制業種ではない。番組の情報は公開 RSS で、音声は配信元で再生 |
+
+**画面収録の流れ(実機、1本、2〜3分):** ①アプリを起動(ホーム画面から) → ②オンボーディングを「次へ」で進める → ③ヘルスケアの許可画面(許可して、または許可せずに進める) → ④好みのジャンルの質問 → ⑤「見つける」 → ⑥番組を開き、評点の根拠を見せる → ⑦「いま聴く」で、夜の再生画面(15秒の戻し・送り、スリープタイマー) → ⑧「記録」タブ(空のままでよい。夜に聴いた翌朝の振り返りのあとに並ぶため) → ⑨「設定」タブで、ヘルスケアの許可の入口と、「記録をすべて削除」(確認ダイアログまで) 。アカウント作成・課金・投稿は、1.0 にないので映すものがない。録画は、画面収録で撮り、限定公開のリンク(YouTube の限定公開、Google ドライブなど)にして、英文の `https://drive.google.com/file/d/1Ki3Rg2KOyXgqsX_fr97ftDadelyQ21Oe/view?usp=sharing` に貼る。
+
+**注意:** 英文の「Nuke」は、画像の読み込み用のオープンソースのライブラリ(データは集めない)。3章の「サードパーティの SDK は入れていない」は、広告・解析の SDK がない、という意味で読む。
+
+```
+PURPOSE AND AUDIENCE
+NeochiPickzz helps people who like to fall asleep to a podcast choose one that is easy to fall asleep to. It is hard to know in advance which shows are calm enough (steady pace, even volume, no sudden sounds). The app analyzes episodes with AI and gives each show and episode a score (an estimate of how few sleep-disrupting elements it has), a three-level rank (Z / ZZ / ZZZ) and the reasons behind the score. If the user allows it, the app also records how many minutes it took to fall asleep after playback started (from Apple Health sleep data, read-only), so users can see what works for them.
+Target audience: Japanese-speaking adults who listen to podcasts at bedtime (not intended for children under 13). The score is an estimate only. The app is not a medical device and does not diagnose, treat, or promise sleep.
+
+HOW TO USE THE APP
+No login, no account, no in-app purchases, no sample files needed. The app works anonymously from first launch. Version 1.0 has no account creation, so there is no account deletion flow. There is no user-generated content visible to other users (a morning memo is visible only to its author). An internet connection is required.
+1. Launch and tap "次へ" (Next) through onboarding: intro > how scoring works > genre preferences > favorite shows > Health explanation. Tapping Next on the Health screen shows the system Health permission (optional; the app works without it).
+2. Tab "見つける" (Discover): ranked shows. Tap a show to see its episodes and the score breakdown ("観点ごとの根拠"), then tap "いま聴く" (Listen now). The night player shows artwork, time, 15-second skip buttons and a sleep timer.
+3. Tab "今夜" (Tonight): tonight's suggested pick. Tab "記録" (History): the log of nights. It is empty on first use and fills in after the morning review that appears the morning after a night of listening (after 4 a.m.), so it stays empty when the app is tried during the day. Tab "設定" (Settings): Health permission entry and "記録をすべて削除" (delete all my records, on the device and on the server).
+HealthKit: read-only sleep analysis, used only to compute minutes from playback start to falling asleep. Not used for ads or shared with third parties.
+
+EXTERNAL SERVICES
+- Podcast publishers' public RSS feeds and servers: show names, descriptions, artwork and audio (audio is streamed directly from the publisher, never copied or stored by us).
+- Supabase (hosted database, anonymous sign-in): show and episode data, scores, and the user's anonymous records.
+- Apple HealthKit: sleep data, read-only, optional.
+- Anthropic Claude (AI): used offline on our server to score episode transcripts. The app itself does not call any AI service.
+- faster-whisper (open-source speech recognition) on our server: transcribes the start of episodes; audio is processed temporarily and deleted.
+- Nuke (open-source Swift image-loading library): loads artwork; collects no data.
+- Vercel: hosts our website and privacy policy (https://neochipickzz.vercel.app/).
+No ads, no analytics SDK, no payment processor, no third-party login.
+
+REGIONAL DIFFERENCES
+Distributed in Japan only. The app is Japanese-only, and its features and content are the same everywhere it is available.
+
+THIRD-PARTY MATERIAL
+This is not a regulated service. Show names, descriptions and artwork come from publicly provided RSS feeds, are shown with the show's name and a link to the publisher's page, and audio plays from the publisher's servers. We do not redistribute audio. We remove any show immediately on request: contact@akizony.com. We can provide further documentation if needed.
+
+SCREEN RECORDING (physical iPhone, latest iOS, from app launch through the flow above including Health permission, playback, and "記録をすべて削除"):
+https://drive.google.com/file/d/1Ki3Rg2KOyXgqsX_fr97ftDadelyQ21Oe/view?usp=sharing
+```
 
 ## 6. スクリーンショット(6.9 インチ、1320×2868)
 
-`docs/appstore-screenshots/` に、iPhone 17 Pro Max のシミュレータで撮った4枚。6.9 インチの1組があれば、ほかの大きさには自動で使われる。
+提出するのは `docs/appstore-screenshots/store/` の3枚(見出し入り)。6.9 インチの1組があれば、ほかの大きさには自動で使われる。この順に載せる。
 
-1. `01-tonight.png`: 今夜
-2. `02-discover.png`: 見つける
-3. `03-show.png`: 番組の詳細
-4. `04-player.png`: 夜の再生画面
+1. `01-discover-store.png`: 眠りやすい番組をAIがピックアップ
+2. `02-detail-store.png`: 眠れそうな理由まで、AIが教えます
+3. `03-player-store.png`: あなたに合った番組と、おやすみなさい
 
-- 撮影時のデータは、本番のサーバーの内容(2026-11-16)。番組の画像は、配信元のもの(権利は配信元)。
-- ダークモードの画面が1枚あるとよい(今夜の画面など)。不足なら、`[あなた]` 実機で追加してよい。
-- 文字入りの宣伝用の画像にするなら、別に作る(任意)。
+- **サイズ別の置き場:** 6.9 インチの枠には `store/`(1320×2868)、6.1/6.3 インチの枠には `store-6.3/`(1206×2622)。枠のサイズが違うと「File dimensions are invalid」になる。6.9 インチの枠に入れれば、6.3 インチ用は不要。
+- **実在の番組は映さない。** 画面は、アプリ内の架空のサンプル(`SampleData.swift`: 電話帳を読む会、深夜の植物図鑑)で撮った。番組のアイコンは、撮影のときだけ自作の絵を当てた(アプリの本体には入れていない)。第三者の画像・名前を、宣伝に使わないため(ガイドライン 5.2)。
+- 元の実画面は `docs/appstore-screenshots/sample/`(iPhone 17 Pro Max のシミュレータ、透過なし)。見出しと枠は `python3 design/appstore/make_screenshots.py`(見出しは `SHOTS`)で付ける。
+- 撮り直すとき: シミュレータで `-sampleOnly` を付けて起動し、番組のアイコンは自作の絵に差し替えて撮る。実在の番組が出るサーバーの内容では撮らない。
+- 再生画面の時間は 0:00(サンプルには音声がないため)。
+- ダークモードの画面は、再生画面が夜の画面(常にダーク)なので足りている。
 
 ## 7. 提出前の確認
 
@@ -122,13 +174,13 @@ NeochiPickzz は、ポッドキャストの番組と話を解析して、寝落�
 | 輸出コンプライアンス | `ITSAppUsesNonExemptEncryption: NO` で質問は出ない |
 | アカウント削除 | 要件の外(アカウントを作る機能がない)。記録の削除は、アプリ内にある |
 | ログイン | 1.0 は出さない(`AccountFeature.enabled = false`) |
-| アプリアイコン | **仮**(N の3本線の簡易版)。正式なロゴ(1024×1024、角丸・透過なし)に差し替える `[あなた]` |
-| プライバシーポリシーの公開 | `privacy.html` をサイトに載せて公開する(サイトの統合のあと)。公開前は、審査を出せない |
+| アプリアイコン | 正式なロゴに差し替え済み(1024×1024、透過なし。`design/brand`) |
+| プライバシーポリシーの公開 | URL は公開済み(200)。問い合わせ先を contact@akizony.com に変えたので、`fix/privacy-layout` をマージしてサイトを再公開する(再公開のあと、ページを開いて確かめる) |
 | Supabase | `0009`〜`0011` のマイグレーションの実行、匿名ログインの許可(`SETUP.md`)`[あなた]` |
 
 ## 8. リスクと注意
 
-- **番組の画像・名前(5.2 の第三者コンテンツ):** 配信元が公開した RSS の情報を表示している。審査で権利の確認を求められたら、「公開フィードの情報を、出典を示して表示している。音声は配信元で再生される」と答える。申し出があれば、掲載を外す窓口(プライバシーポリシーの連絡先)がある。
+- **番組の画像・名前(5.2 の第三者コンテンツ):** 配信元が公開した RSS の情報を表示している。審査で権利の確認を求められたら、「公開フィードの情報を、出典を示して表示している。音声は配信元で再生される」と答える。申し出があれば、掲載を外す窓口(プライバシーポリシーの連絡先 contact@akizony.com)がある。
 - **ヘルスケアの表現:** 「改善」「効果」「睡眠の質」などの語は使っていない(`VOICE.md`、`tests/test_strings.py` が検査)。説明文を直すときも、入れない。
 - **医療の位置づけ:** 説明文と画面の両方に、「医療機器ではない」と書いている。
 - **審査で聞かれやすい点:** 「ヘルスケアのデータをなぜ読むのか」(上の審査メモに答えがある)、「バックグラウンドで音声を再生する理由」(夜に画面を閉じても眠るまで聴くため。`UIBackgroundModes: audio`)。
