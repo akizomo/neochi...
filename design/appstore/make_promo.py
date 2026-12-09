@@ -1,12 +1,12 @@
 """紹介サイト用の横長の画像(1920x1080)。Tsukutta などのギャラリー向け。
-左に見出し、右に端末の枠に入れた実画面を置く。
+左に見出し、右に端末の枠に入れた実画面を置く。実在の番組が写るので、SNS・紹介サイト専用(App Store の宣伝画像には使わない。ガイドライン 5.2)。
 実行: python3 design/appstore/make_promo.py(Pillow が要る)"""
 import glob
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[2]
-SRC = ROOT / "docs/appstore-screenshots/sample"   # 架空の番組(SampleData)で撮った実画面
+SRC = ROOT / "docs/appstore-screenshots/real"   # 実在の番組が出た実画面(シミュレータで実データを撮ったもの)
 OUT = ROOT / "docs/appstore-screenshots/promo"
 LOGO = ROOT / "design/brand/png/wordmark-on-dark@2x.png"
 W, H = 1920, 1080
@@ -14,23 +14,23 @@ BG = (23, 28, 51)          # logo-bg #171C33
 FG = (217, 220, 234)       # logo-fg #D9DCEA
 SUB = (217, 220, 234, 165)
 FAINT = (217, 220, 234, 90)
-LIGHT = glob.glob("/System/Library/Fonts/ヒラギノ角ゴシック W3.ttc")[0]
+LIGHT = glob.glob("/System/Library/Fonts/ヒラギノ角ゴシック W7.ttc")[0]
 REG = glob.glob("/System/Library/Fonts/ヒラギノ角ゴシック W4.ttc")[0]
 
 # (ファイル名, 使う画面, 見出し, 説明)
 SLIDES = [
     ("01-cover.png", ["01-discover.png", "03-player.png"],
      "寝落ちに向く番組を、\n探す。",
-     "話す速さ、音量、起伏をAIで解析して、\nポッドキャストを Z・ZZ・ZZZ の3段階に。"),
+     "実在のポッドキャスト番組を、AIで解析。\n話す速さ、音量、起伏から、Z・ZZ・ZZZ の3段階に。"),
     ("02-discover.png", ["01-discover.png"],
      "眠りやすい番組を、\nAIがピックアップ。",
-     "寝落ち用の上位や、ふだんの番組なのに\n眠れる番組を、一覧で見られます。"),
+     "いま配信中の番組に、評点をつけています。\n寝落ち用の上位を、一覧で見られます。"),
     ("03-detail.png", ["02-detail.png"],
      "眠れそうな理由まで、\nAIが教えます。",
      "起伏の少なさ、耳のゆるさ、程よい興味。\nなぜその点なのかを、グラフと一言で。"),
     ("04-player.png", ["03-player.png"],
      "あなたに合った番組と、\nおやすみなさい。",
-     "画像と時間だけの、静かな夜の画面。\nスリープタイマーと、寝落ちの記録つき。"),
+     "画像と時間だけの、静かな夜の画面。\n15秒の戻し・送りと、スリープタイマーつき。"),
 ]
 
 
